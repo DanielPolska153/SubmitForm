@@ -1,0 +1,187 @@
+/* --- 1. КОСМИЧЕСКИЕ ПЕРЕМЕННЫЕ --- */
+@import url("https://fonts.googleapis.com");
+
+:root {
+	--deep-void: #02040a;
+	--neon-blue: #00d2ff;
+	--neon-purple: #9d00ff;
+	--plasma: rgba(0, 210, 255, 0.1);
+	--border-glow: rgba(0, 210, 255, 0.3);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	height: 100vh;
+	background: var(--deep-void);
+	font-family: "JetBrains Mono", monospace;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
+	/* Эффект звездного неба */
+	background-image:
+		radial-gradient(1px 1px at 20px 30px, #fff, rgba(0, 0, 0, 0)),
+		radial-gradient(1px 1px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+		radial-gradient(2px 2px at 50px 160px, var(--neon-blue), rgba(0, 0, 0, 0)),
+		radial-gradient(1px 1px at 90px 40px, #fff, rgba(0, 0, 0, 0));
+	background-size: 200px 200px;
+	animation: stars-move 100s linear infinite;
+}
+
+@keyframes stars-move {
+	from {
+		background-position: 0 0;
+	}
+	to {
+		background-position: 1000px 1000px;
+	}
+}
+
+/* --- 2. КОНТЕЙНЕР "ГОЛОГРАММА" --- */
+.form-container {
+	position: relative;
+	width: 100%;
+	max-width: 450px;
+	background: rgba(0, 20, 40, 0.4);
+	backdrop-filter: blur(20px);
+	border: 1px solid var(--border-glow);
+	border-radius: 5px; /* Космос любит острые углы или легкие скругления */
+	padding: 60px 40px;
+	box-shadow:
+		0 0 50px rgba(0, 210, 255, 0.1),
+		inset 0 0 20px rgba(0, 210, 255, 0.05);
+	clip-path: polygon(
+		0 5%,
+		5% 0,
+		100% 0,
+		100% 95%,
+		95% 100%,
+		0 100%
+	); /* Скошенный угол */
+}
+
+/* Сканирующая полоса (HUD) */
+.form-container::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 4px;
+	background: var(--neon-blue);
+	box-shadow: 0 0 15px var(--neon-blue);
+	opacity: 0.5;
+	animation: scan-line 4s infinite linear;
+}
+
+@keyframes scan-line {
+	0% {
+		top: 0;
+		opacity: 0;
+	}
+	50% {
+		opacity: 1;
+	}
+	100% {
+		top: 100%;
+		opacity: 0;
+	}
+}
+
+/* --- 3. ТЕКСТ И ИНПУТЫ --- */
+h1 {
+	font-family: "Orbitron", sans-serif;
+	font-size: 22px;
+	letter-spacing: 5px;
+	text-transform: uppercase;
+	text-align: center;
+	color: var(--neon-blue);
+	margin-bottom: 40px;
+	text-shadow: 0 0 10px var(--neon-blue);
+}
+
+label {
+	display: block;
+	color: var(--neon-blue);
+	font-size: 10px;
+	letter-spacing: 2px;
+	margin-bottom: 8px;
+	opacity: 0.7;
+	text-transform: uppercase;
+}
+
+input,
+textarea {
+	width: 100%;
+	background: rgba(0, 0, 0, 0.6);
+	border: 1px solid var(--border-glow);
+	border-left: 4px solid var(--neon-blue);
+	padding: 15px;
+	color: var(--neon-blue);
+	font-family: inherit;
+	font-size: 14px;
+	margin-bottom: 30px;
+	transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+	outline: none;
+	background: rgba(0, 210, 255, 0.1);
+	box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+	border-left-width: 8px;
+}
+
+/* --- 4. КНОПКИ УПРАВЛЕНИЯ --- */
+button {
+	width: 100%;
+	padding: 18px;
+	background: transparent;
+	border: 1px solid var(--neon-blue);
+	color: var(--neon-blue);
+	font-family: "Orbitron", sans-serif;
+	font-size: 11px;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: 0.4s;
+	position: relative;
+	margin-bottom: 15px;
+}
+
+button:hover {
+	background: var(--neon-blue);
+	color: #000;
+	box-shadow: 0 0 30px var(--neon-blue);
+}
+
+#tg {
+	border-color: var(--neon-purple);
+	color: var(--neon-purple);
+}
+
+#tg:hover {
+	background: var(--neon-purple);
+	color: #fff;
+	box-shadow: 0 0 30px var(--neon-purple);
+}
+
+/* Декоративные скобки по углам (Cyberpunk детали) */
+.form-container::before {
+	content: "SYSTEM READY";
+	position: absolute;
+	bottom: 10px;
+	right: 20px;
+	font-size: 8px;
+	color: var(--neon-blue);
+	opacity: 0.3;
+}
+
+textarea {
+	resize: none;
+}

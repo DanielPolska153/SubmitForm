@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div class="form-container">
+			<h1>Оставить отзыв</h1>
+			<form id="form" action="https://api.web3forms.com/submit" method="POST">
+				<input
+					type="hidden"
+					name="access_key"
+					value="a84e2c42-9c2e-493c-89c9-ae3c8007825e"
+				/>
+				<label for="name">Имя:</label>
+				<input name="name" required placeholder="Ваше имя" />
+
+				<label for="text">Текст отзыва:</label>
+				<textarea
+					name="text"
+					rows="5"
+					required
+					placeholder="Напишите ваш отзыв..."
+				></textarea>
+
+				<button type="submit" id="post">Отправить на почту</button>
+				<button type="submit" id="tg">Отправить в Telegram</button>
+			</form>
+		</div>
+	</body>
+</html>
